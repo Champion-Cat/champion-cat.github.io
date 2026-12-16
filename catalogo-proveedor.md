@@ -6,17 +6,12 @@ Si un producto no tiene foto oficial clara en la web del fabricante, no se publi
 
 | Marca | Producto (como aparece en el catálogo) | Categoría | Precio público |
 |---|---|---|---|
-| Instagram @oscar_ferroo | Shaker Sencillo | Accesorios | $28.000 |
-| Instagram @oscar_ferroo | Six Point Creatine 30s unflavored | Creatina | $119.900 |
-| Instagram @oscar_ferroo | Whey blend protein 5L allfavors | Proteína | $349.900 |
-| BPI Sports | Best Creatine 50s allflavors | Creatina | $134.900 |
+| Sin marca indicada | Shaker Sencillo | Accesorios | $28.000 |
+| Sin marca indicada | Six Point Creatine 30s unflavored | Creatina | $119.900 |
 | BPI Sports | Iso HD 5L allflavors | ProteÍna | $389.900 |
-| BPI Sports | Whey HD 5L allflavors | ProteÍna | $299.900 |
 | Cellucor | Shaker Sencillo | Accesorios | $35.000 |
-| Cellucor | C4 Alpha Bomb 20s allflavors | Aminoácidos | $179.900 |
 | Cellucor | C4 Ultimate 20 servicios | Pre-entreno | $159.900 |
 | Cellucor | C4 Original 50 servicios | Pre-entreno | $179.900 |
-| Cellucor | C4 Ripped 30s allflavors | Pre-entreno | $159.900 |
 | Cellucor | Pro Whey C4 5L allflavors | Proteína | $359.900 |
 | Xtend | Botella de agua Galón | Accesorios | $45.000 |
 | Xtend | Xtend EEA´s 40s allflavors | Aminoácidos | $109.900 |
@@ -36,7 +31,6 @@ Si un producto no tiene foto oficial clara en la web del fabricante, no se publi
 | Finaflex | Glutamine | Recuperador | $129.900 |
 | Finaflex | protein pie 10u allflavors | Proteína | $134.900 |
 | Finaflex | Pure Beta Alanine 150s unflavored | Pre-entreno | $94.900 |
-| Finaflex | Collagen Peptides 23s unflavored | Vitaminas | $129.900 |
 | Fit Crunch | Fitcrunch Proteinbar 12 u | Proteína | $209.900 |
 | Fit Crunch | Loaded Cookiebar | Proteína | $199.900 |
 | Fit Crunch | Fitcrunch Wafers 9 u | Proteína | $139.900 |
@@ -77,19 +71,15 @@ Si un producto no tiene foto oficial clara en la web del fabricante, no se publi
 | Inner Armour | Creatine monohydrate 400 gr | Creatina | $154.900 |
 | Inner Armour | Creatine Creapure 60s unflavored | Creatina | $139.900 |
 | Inner Armour | Creatine monohydrate 1000 gr | Creatina | $199.900 |
-| Inner Armour | Isolate zero 2L allflavors | Proteína | $179.900 |
 | Inner Armour | Isolate zero 5L allfavors | Proteína | $299.900 |
-| Inner Armour | Whey protein matrix 5L allfavors | Proteína | $269.900 |
 | Insane Labz | Beta Alanine 30s unflavored | Aminoácidos | $99.900 |
 | Insane Labz | Demon Bcaa 60s allflavors | Aminoácidos | $139.900 |
 | Insane Labz | L-Citrulline 60s unflavored | Aminoácidos | $99.900 |
-| Insane Labz | Creatine Monohydrate 60s unflavored | Creatina | $109.900 |
 | Insane Labz | L-Glutamine 60s unflavored | Recuperador | $99.900 |
 | Insane Labz | ZMA 90 caps | Vitaminas | $109.900 |
 | Insane Labz | Calcium HMB 120 caps | Vitaminas | $99.900 |
 | Macroblends | XL Gainer 6 LB | Proteína | $174.900 |
 | Macroblends | Perfect Blend | Proteína | $169.900 |
-| Macroblends | 45 Servicios | Multivitamínicos | $90.000 |
 | Max Titanium | Galón 1u | Accesorios | $40.000 |
 | Max Titanium | Shaker Max 1u | Accesorios | $30.000 |
 | Max Titanium | BCAA 4:1:1 40s allflavors | Aminoácidos | $79.900 |
@@ -139,7 +129,6 @@ Si un producto no tiene foto oficial clara en la web del fabricante, no se publi
 | Universal | Beef aminos 200 tabs | Aminoácidos | $119.900 |
 | Universal | Beef aminos 400 tabs | Aminoácidos | $154.900 |
 | Universal | GH max 180 caps | Aminoácidos | $139.900 |
-| Universal | Creatina Micronizada 60s unflavored | Creatina | $139.900 |
 | Universal | Animal Primal 25s allflavors | Pre-entreno | $199.900 |
 | Universal | Animal fury 30s allflavors | Pre-entreno | $169.900 |
 | Vitazen | Magnesio Bisglicinato 120 caps | $69.900 | $69.900 |
@@ -149,7 +138,6 @@ Si un producto no tiene foto oficial clara en la web del fabricante, no se publi
 | Vitazen | Magnesio Citrato 120 caps | $59.900 | $59.900 |
 | Vitanas | CREATINE 50s | Creatina | $58.000 |
 | Vitanas | CREATINE 100s | Creatina | $98.000 |
-| Vitanas | ISOLATE GOURMET 2L 2L | Proteína | $235.000 |
 | Vitanas | ISOLATE GOURMET 5L 5L | Proteína | $475.000 |
 | Vitanas | WHEY ELITE 5L | Proteína | $385.000 |
 | Vitanas | 8L | Proteína | $545.000 |
