@@ -1,0 +1,39 @@
+---
+import { SITE, CATEGORIAS, waLink } from '../config';
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink text-white/80 mt-20">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-10 md:grid-cols-4 text-sm">
+    <div class="md:col-span-1">
+      <p class="font-display text-2xl text-white font-bold">{SITE.nombre}</p>
+      <p class="mt-2">{SITE.eslogan}.</p>
+      <a href={waLink('Hola, tengo una pregunta')} class="inline-block mt-4 text-lime font-semibold">Escríbenos por WhatsApp →</a>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">Categorías</p>
+      <ul class="space-y-2">{CATEGORIAS.map((c) => <li><a href={`/categoria/${c.slug}/`} class="hover:text-white">{c.nombre}</a></li>)}</ul>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">Ayuda</p>
+      <ul class="space-y-2">
+        <li><a href="/envios-y-pagos/" class="hover:text-white">Envíos y formas de pago</a></li>
+        <li><a href="/guias/como-verificar-registro-invima-suplemento/" class="hover:text-white">Cómo verificar un registro INVIMA</a></li>
+        <li><a href="/sobre-nosotros/" class="hover:text-white">Sobre nosotros</a></li>
+        <li><a href="/anunciate/" class="hover:text-white">Anúnciate / alianzas</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-white font-semibold mb-3">Legal</p>
+      <ul class="space-y-2">
+        <li><a href="/aviso-legal/" class="hover:text-white">Aviso legal y de salud</a></li>
+        <li><a href="/privacidad/" class="hover:text-white">Privacidad</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="max-w-6xl mx-auto px-4 py-6 text-xs text-white/60 leading-relaxed">
+      © {year} {SITE.nombre}. La información de este sitio es general y educativa; no reemplaza la consulta con un profesional de la salud.
+      Los suplementos dietarios no son medicamentos ni sirven para prevenir, tratar o curar enfermedades. Consulta a tu médico si estás embarazada, lactando, tomas medicamentos o tienes una condición de salud.
+    </p>
+  </div>
+</footer>

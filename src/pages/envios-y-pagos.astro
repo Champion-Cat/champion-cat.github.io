@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, waLink } from '../config';
+const faq = [
+  { q: '¿A qué ciudades envían?', a: 'A todo Colombia mediante transportadoras nacionales.' },
+  { q: '¿Cuánto cuesta el envío?', a: 'Depende de tu ciudad y del tamaño del paquete. Te lo confirmamos por WhatsApp antes de despachar.' },
+  { q: '¿Qué pasa si el producto llega dañado?', a: 'Escríbenos por WhatsApp en las primeras 48 horas con fotos del paquete y lo resolvemos con el proveedor.' },
+];
+---
+<Base title="Envíos y formas de pago" description="Cómo funcionan los envíos a toda Colombia, los tiempos de entrega y las formas de pago en PulsoFit.">
+  <section class="max-w-3xl mx-auto px-4 pt-10 prose-guia">
+    <h1 class="text-4xl font-bold">Envíos y formas de pago</h1>
+    <p>Trabajamos con proveedores nacionales que despachan directamente a tu dirección. Así podemos ofrecer envío a {SITE.ciudadesEnvio}.</p>
+    <h2>Cómo es el proceso</h2>
+    <ol>
+      <li>Envías tu pedido por WhatsApp desde la página.</li>
+      <li>Te confirmamos disponibilidad, sabor, costo de envío y la forma de pago (transferencia, Nequi o contraentrega donde esté disponible).</li>
+      <li>Despachamos y te compartimos el número de guía.</li>
+      <li>Recibes en 2 a 5 días hábiles, según tu ciudad.</li>
+    </ol>
+    <p><a href={waLink('Hola, tengo una pregunta sobre envíos')}>¿Dudas? Escríbenos por WhatsApp.</a></p>
+    <Faq items={faq} />
+  </section>
+</Base>

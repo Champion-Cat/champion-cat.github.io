@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+<Base title="Sobre nosotros" description={`Quiénes somos en ${SITE.nombre} y cómo elegimos y explicamos los productos.`}>
+  <section class="max-w-3xl mx-auto px-4 pt-10 prose-guia">
+    <h1 class="text-4xl font-bold">Sobre {SITE.nombre}</h1>
+    <p>{SITE.nombre} nació en Colombia para que comprar suplementos y equipo de entrenamiento sea sencillo y honesto. Seleccionamos los productos más buscados del momento y los explicamos sin promesas milagrosas.</p>
+    <h2>Cómo trabajamos</h2>
+    <ul>
+      <li><strong>Selección por tendencia:</strong> revisamos cada semana qué buscan las personas en Colombia.</li>
+      <li><strong>Registro INVIMA:</strong> solo despachamos suplementos cuyo registro verificamos con el proveedor.</li>
+      <li><strong>Guías con fuentes:</strong> citamos organismos oficiales y estudios; si algo tiene poca evidencia, lo decimos.</li>
+      <li><strong>Publicidad identificada:</strong> el contenido patrocinado siempre se marca.</li>
+    </ul>
+    <h2>Contacto</h2>
+    <p>Correo: <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </section>
+</Base>

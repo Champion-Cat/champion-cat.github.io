@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { GUIAS } from '../../lib/data';
+---
+<Base title="Guías de suplementos y entrenamiento en casa" description="Guías claras y con fuentes sobre colágeno, creatina, proteína, magnesio, registro INVIMA y cómo armar un gimnasio en casa con poco presupuesto.">
+  <section class="max-w-4xl mx-auto px-4 pt-10">
+    <h1 class="text-4xl font-bold">Guías</h1>
+    <p class="mt-2 text-ink/60">Información general y con fuentes para elegir mejor. No reemplaza la consulta médica.</p>
+    <div class="mt-8 space-y-4">
+      {GUIAS.map((g: any) => (
+        <a href={`/guias/${g.slug}/`} class="flex gap-4 bg-white rounded-3xl p-6 border border-ink/5 hover:shadow-lg transition">
+          <span class="grid place-items-center w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 shrink-0"><Icon name="BookOpen" /></span>
+          <div><h2 class="font-semibold text-lg leading-snug">{g.title}</h2><p class="mt-1 text-sm text-ink/60">{g.description}</p></div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

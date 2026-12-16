@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import ProductArt from './ProductArt.astro';
+import { cop, CATEGORIAS } from '../config';
+const { p } = Astro.props;
+const cat = CATEGORIAS.find((c) => c.slug === p.categoria);
+---
+<article class="group bg-white rounded-3xl border border-ink/5 p-5 flex flex-col hover:shadow-lg hover:-translate-y-0.5 transition">
+  <a href={`/productos/${p.slug}/`} class="block">
+    <div class="aspect-[4/3] rounded-2xl bg-white border border-ink/5 grid place-items-center text-brand-700 relative overflow-hidden">
+      {p.imagen ? <img src={p.imagen} alt={p.nombre} loading="lazy" decoding="async" referrerpolicy="no-referrer" class="w-[88%] h-[88%] object-contain mix-blend-multiply group-hover:scale-105 transition" onerror="this.style.display='none';this.nextElementSibling.hidden=false" /> : null}
+      <div class="w-4/5 h-4/5 group-hover:scale-105 transition" hidden={!!p.imagen}><ProductArt tipo={p.arte} color={p.color} etiqueta={p.etiqueta} id={'c' + p.slug.slice(0, 12)} /></div>
+      {p.tendencia >= 90 && <span class="absolute top-3 left-3 text-[11px] font-semibold bg-ink text-lime rounded-full px-2.5 py-1">🔥 Tendencia</span>}
+    </div>
+    <p class="mt-4 text-xs font-medium uppercase tracking-wide text-brand-700">{p.marca} · {cat?.nombre}</p>
+    <h3 class="mt-1 font-semibold text-lg leading-snug">{p.nombre}</h3>
+    <p class="mt-1 text-sm text-ink/60 line-clamp-2">{p.resumen}</p>
+  </a>
+  <div class="mt-auto pt-4 flex items-center justify-between gap-2">
+    <p class="font-bold text-lg">{cop(p.precioRef)}</p>
+    <button type="button" data-add={p.slug} data-nombre={p.nombre} data-precio={p.precioRef} class="btn bg-ink text-white text-sm px-4 py-2.5 hover:bg-brand-900">
+      <Icon name="Plus" class="w-4 h-4" /> Agregar
+    </button>
+  </div>
+</article>

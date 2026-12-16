@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article' | 'product';
+  jsonld?: object[];
+  noindex?: boolean;
+}
+const { title, description, type = 'website', jsonld = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const fullTitle = title.includes(SITE.nombre) ? title : `${title} | ${SITE.nombre}`;
+const ogImage = new URL('/og.png', SITE.url).href;
+
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.nombre,
+  url: SITE.url,
+  logo: new URL('/favicon.svg', SITE.url).href,
+  email: SITE.email,
+  areaServed: 'CO',
+  contactPoint: { '@type': 'ContactPoint', contactType: 'ventas', url: `https://wa.me/${SITE.whatsapp}`, availableLanguage: 'es' },
+};
+const siteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.nombre,
+  url: SITE.url,
+  inLanguage: SITE.idioma,
+  description: SITE.eslogan,
+};
+---
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0f1a14" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    <meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE.nombre} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify([orgLd, siteLd, ...jsonld])} />
+    {SITE.adsenseClient && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous" />
+    )}
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-1"><slot /></main>
+    <Footer />
+    <script>
+      // Carrito simple guardado en el navegador
+      const KEY = 'pf_carrito';
+      const leer = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+      const guardar = (c: any[]) => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} pintar(); };
+      const pintar = () => {
+        const n = leer().reduce((a: number, i: any) => a + i.cant, 0);
+        document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = String(n); (el as HTMLElement).hidden = n === 0; });
+      };
+      (window as any).pfCart = { leer, guardar };
+      document.addEventListener('click', (e) => {
+        const b = (e.target as HTMLElement).closest('[data-add]') as HTMLElement | null;
+        if (!b) return;
+        const c = leer();
+        const item = c.find((i: any) => i.slug === b.dataset.add);
+        if (item) item.cant += 1; else c.push({ slug: b.dataset.add, nombre: b.dataset.nombre, precio: Number(b.dataset.precio), cant: 1 });
+        guardar(c);
+        const orig = b.innerHTML;
+        b.innerHTML = '✓ Agregado';
+        setTimeout(() => (b.innerHTML = orig), 1200);
+      });
+      pintar();
+    </script>
+  </body>
+</html>

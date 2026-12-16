@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductCard from '../components/ProductCard.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { SITE, CATEGORIAS, waLink } from '../config';
+import { PRODUCTOS, GUIAS, porCategoria } from '../lib/data';
+
+const top = PRODUCTOS.slice(0, 8);
+const heroProds = ['creatina-monohidratada-inner-armour-300g','c4-original-cellucor-30-servicios','collagen-peptides-finaflex','isolate-zero-inner-armour-2lb'].map((s) => PRODUCTOS.find((p) => p.slug === s)!);
+const faq = [
+  { q: '¿Cómo compro?', a: 'Agrega los productos a tu pedido, escribe tu nombre, ciudad y dirección, y toca "Enviar pedido por WhatsApp". Te confirmamos sabor, envío y tiempo de entrega.' },
+  { q: '¿Cómo pago?', a: 'Te confirmamos la forma de pago por WhatsApp: transferencia, Nequi o contraentrega donde esté disponible.' },
+  { q: '¿Cuánto tarda el envío?', a: 'Normalmente entre 2 y 5 días hábiles según tu ciudad. Te damos la guía de la transportadora para que hagas seguimiento.' },
+  { q: '¿Los suplementos tienen registro INVIMA?', a: 'Solo despachamos suplementos cuyo registro sanitario verificamos con el proveedor. Pídenos el número y compruébalo tú mismo en la página del INVIMA.' },
+];
+const itemList = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: 'Productos en tendencia',
+  itemListElement: top.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/productos/${p.slug}/`, name: p.nombre })),
+};
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title={`${SITE.nombre}: suplementos deportivos en Colombia`} description="Creatina, proteína whey, colágeno, omega 3 y pre-entrenos de Cellucor, MuscleTech, Inner Armour, Macroblends y más, con envío a toda Colombia. Guías claras para elegir bien." jsonld={[itemList, faqLd]}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-ink text-white">
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-brand-600/40 blur-3xl"></div>
+    <div class="absolute right-40 bottom-0 w-72 h-72 rounded-full bg-lime/20 blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="inline-flex items-center gap-2 text-sm bg-white/10 rounded-full px-3 py-1"><Icon name="Truck" class="w-4 h-4 text-lime" /> Envío a toda Colombia · Pide por WhatsApp</p>
+        <h1 class="mt-5 text-4xl md:text-6xl font-bold leading-[1.05]">Suplementos de marcas reales, <span class="text-lime">sin enredos.</span></h1>
+        <p class="mt-5 text-lg text-white/75 max-w-lg">Creatina, proteína, colágeno, omega 3 y más, de marcas como Cellucor, MuscleTech, Inner Armour y Macroblends. Guías honestas para que elijas bien y pedido directo por WhatsApp.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/productos/" class="btn bg-lime text-ink hover:brightness-95">Ver productos</a>
+          <a href={waLink('Hola, quiero asesoría para elegir un producto')} class="btn border border-white/25 hover:bg-white/10"><Icon name="MessageCircle" class="w-5 h-5" /> Asesoría por WhatsApp</a>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        {heroProds.map((p, i) => (
+          <a href={`/productos/${p.slug}/`} class={`rounded-3xl p-4 aspect-square grid place-items-center ${i === 0 ? 'bg-lime' : 'bg-white'}`}><img src={p.imagen} alt={p.nombre} referrerpolicy="no-referrer" class="w-full h-full object-contain mix-blend-multiply" /></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIANZA -->
+  <section class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="grid sm:grid-cols-3 gap-4">
+      {[
+        ['ShieldCheck', 'Registro INVIMA verificado', 'Confirmamos el registro de cada suplemento antes de despachar.'],
+        ['Truck', 'Envío a todo el país', 'Pides por WhatsApp y te llega a la casa.'],
+        ['BookOpen', 'Información clara', 'Guías sin promesas milagrosas, con fuentes.'],
+      ].map(([ic, t, d]) => (
+        <div class="bg-white rounded-3xl p-5 border border-ink/5 shadow-sm flex gap-4">
+          <span class="grid place-items-center w-11 h-11 rounded-2xl bg-brand-50 text-brand-700 shrink-0"><Icon name={ic} /></span>
+          <div><p class="font-semibold">{t}</p><p class="text-sm text-ink/60">{d}</p></div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-bold">Compra por categoría</h2>
+    <div class="mt-6 grid grid-cols-2 md:grid-cols-3 gap-4">
+      {CATEGORIAS.map((c) => (
+        <a href={`/categoria/${c.slug}/`} class="group bg-white rounded-3xl p-5 border border-ink/5 hover:border-brand-500 transition">
+          <span class="grid place-items-center w-12 h-12 rounded-2xl bg-ink text-lime group-hover:scale-105 transition"><Icon name={c.icono} class="w-6 h-6" /></span>
+          <p class="mt-4 font-semibold">{c.nombre}</p>
+          <p class="text-sm text-ink/55">{porCategoria(c.slug).length} productos</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- TENDENCIA -->
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <div class="flex items-end justify-between gap-4">
+      <div><h2 class="text-3xl font-bold">Lo más buscado esta semana</h2><p class="text-ink/60 mt-1">Actualizado cada semana según tendencias de búsqueda en Colombia.</p></div>
+      <a href="/productos/" class="hidden sm:inline text-brand-700 font-semibold">Ver todo →</a>
+    </div>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{top.map((p) => <ProductCard p={p} />)}</div>
+  </section>
+
+  <AdSlot />
+
+  <!-- GUÍAS -->
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <h2 class="text-3xl font-bold">Guías para elegir bien</h2>
+    <div class="mt-6 grid md:grid-cols-3 gap-5">
+      {GUIAS.slice(0, 6).map((g: any) => (
+        <a href={`/guias/${g.slug}/`} class="bg-white rounded-3xl p-6 border border-ink/5 hover:shadow-lg transition flex flex-col">
+          <Icon name="BookOpen" class="w-6 h-6 text-brand-600" />
+          <h3 class="mt-3 font-semibold text-lg leading-snug">{g.title}</h3>
+          <p class="mt-2 text-sm text-ink/60 line-clamp-3">{g.description}</p>
+          <span class="mt-auto pt-4 text-brand-700 font-semibold text-sm">Leer guía →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- CÓMO COMPRAR -->
+  <section class="max-w-6xl mx-auto px-4 mt-16">
+    <div class="bg-brand-900 text-white rounded-[2rem] p-8 md:p-12 grid md:grid-cols-3 gap-8">
+      {[
+        ['1', 'Elige', 'Agrega a tu pedido lo que necesitas.'],
+        ['2', 'Envía por WhatsApp', 'Tu pedido llega armado con nombre, ciudad y dirección.'],
+        ['3', 'Recibe en casa', 'Confirmamos pago y envío, y te llega a la puerta.'],
+      ].map(([n, t, d]) => (
+        <div><span class="font-display text-5xl font-bold text-lime">{n}</span><p class="mt-2 text-xl font-semibold">{t}</p><p class="text-white/70">{d}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <div class="max-w-3xl mx-auto px-4"><Faq items={faq} /></div>
+</Base>

@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/outfit";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Inter Variable", sans-serif;
+  --color-ink: #0f1a14;
+  --color-brand-50: #effdf4;
+  --color-brand-100: #d8f9e3;
+  --color-brand-500: #16a34a;
+  --color-brand-600: #0f8a3c;
+  --color-brand-700: #0c6e31;
+  --color-brand-900: #0a3a1d;
+  --color-lime: #c6f432;
+  --color-sand: #f6f5f0;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-sand text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+
+.prose-guia h2 { @apply text-2xl font-semibold mt-10 mb-3; }
+.prose-guia h3 { @apply text-lg font-semibold mt-6 mb-2; }
+.prose-guia p { @apply leading-relaxed mb-4 text-ink/85; }
+.prose-guia ul { @apply list-disc pl-6 mb-4 space-y-1 text-ink/85; }
+.prose-guia ol { @apply list-decimal pl-6 mb-4 space-y-1 text-ink/85; }
+.prose-guia a { @apply text-brand-700 underline underline-offset-2; }
+.prose-guia table { @apply w-full text-sm my-6 border-collapse; }
+.prose-guia th { @apply text-left bg-brand-50 p-2 border border-black/10; }
+.prose-guia td { @apply p-2 border border-black/10 align-top; }
+.prose-guia blockquote { @apply border-l-4 border-lime bg-white rounded-r-xl p-4 my-6; }
+.prose-guia strong { @apply text-ink; }
+
+@utility btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:9999px; padding:.75rem 1.25rem; font-weight:600; transition: all .15s; }
+.btn-wa { @apply btn bg-[#25D366] text-ink hover:brightness-95; }
+.btn-dark { @apply btn bg-ink text-white hover:bg-brand-900; }
+.btn-ghost { @apply btn border border-ink/15 bg-white hover:border-ink/40; }
+.icon svg { width: 100%; height: 100%; }
